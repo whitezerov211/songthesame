@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>All Girls Are The Same - Juice WRLD</title>
+
+<style>
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at center,
+            #24232d 0%,
+            #101015 45%,
+            #050506 100%
+        );
+
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            white 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            #aaa 1px,
+            transparent 1px
+        );
+
+    background-size:
+        100px 100px,
+        160px 160px;
+
+    background-position:
+        0 0,
+        50px 50px;
+
+    opacity: .15;
+
+    animation: starsMove 25s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-150px);
+    }
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 850px;
+
+    padding: 25px;
+    text-align: center;
+}
+
+/* =========================
+   INTRO TITLE
+========================= */
+
+.intro {
+    animation: introAnimation 5s ease forwards;
+}
+
+.title {
+    font-size: clamp(28px, 6vw, 52px);
+
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    color: #e2c28a;
+
+    text-shadow:
+        0 0 10px rgba(214,179,106,.5),
+        0 0 30px rgba(214,179,106,.3);
+}
+
+.artist {
+    margin-top: 15px;
+
+    color: #999;
+
+    font-size: 12px;
+    letter-spacing: 6px;
+}
+
+/* INTRO ANIMATION */
+
+@keyframes introAnimation {
+
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-30px);
+        visibility: hidden;
+    }
+}
+
+/* =========================
+   LYRICS SECTION
+========================= */
+
+.lyric-area {
+    min-height: 200px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lyric {
+    max-width: 750px;
+
+    font-size: clamp(21px, 4.5vw, 34px);
+
+    font-weight: 600;
+    line-height: 1.6;
+
+    color: #e9d7b8;
+
+    text-shadow:
+        0 0 10px rgba(226,194,138,.4),
+        0 0 25px rgba(226,194,138,.2);
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+.lyric.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+
+.subtitle {
+    margin-top: 30px;
+
+    font-size: 11px;
+    letter-spacing: 5px;
+
+    color: #666;
+}
+
+/* =========================
+   MUSIC PROGRESS
+========================= */
+
+.progress {
+    width: 75%;
+    max-width: 500px;
+
+    height: 2px;
+
+    margin: 30px auto;
+
+    background: #292929;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+
+    background: #d6b36a;
+
+    box-shadow:
+        0 0 10px #d6b36a;
+
+    transition: width .2s linear;
+}
+
+/* =========================
+   TIME DISPLAY
+========================= */
+
+.time {
+    color: #777;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* =========================
+   START SCREEN
+========================= */
+
+.start-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    background: #080809;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.start-screen h2 {
+    color: #e2c28a;
+
+    font-size: clamp(22px, 5vw, 36px);
+
+    letter-spacing: 3px;
+}
+
+.start-screen p {
+    color: #777;
+
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+/* START BUTTON */
+
+.start-btn {
+    padding: 13px 35px;
+
+    border: 1px solid #d6b36a;
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: #d6b36a;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: .4s;
+}
+
+.start-btn:hover {
+    background: #d6b36a;
+    color: black;
+
+    box-shadow:
+        0 0 25px rgba(214,179,106,.6);
+}
+
+/* =========================
+   PAUSE BUTTON
+========================= */
+
+.pause-btn {
+    margin-top: 20px;
+
+    padding: 10px 25px;
+
+    border: 1px solid #555;
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: #aaa;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.pause-btn:hover {
+    border-color: #d6b36a;
+    color: #d6b36a;
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media(max-width: 480px) {
+
+    .container {
+        padding: 18px;
+    }
+
+    .title {
+        letter-spacing: 2px;
+    }
+
+    .artist {
+        letter-spacing: 4px;
+    }
+
+    .lyric-area {
+        min-height: 220px;
+    }
+
+    .progress {
+        width: 85%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="stars"></div>
+
+<!-- START SCREEN -->
+<div class="start-screen" id="startScreen">
+
+    <h2>ALL GIRLS ARE THE SAME</h2>
+
+    <p>JUICE WRLD</p>
+
+    <button class="start-btn" onclick="startMusic()">
+        PLAY EXPERIENCE
+    </button>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- INTRO TITLE -->
+    <div class="intro" id="intro">
+
+        <h1 class="title">
+            ALL GIRLS ARE THE SAME
+        </h1>
+
+        <p class="artist">
+            JUICE WRLD
+        </p>
+
+    </div>
+
+    <!-- LYRICS -->
+    <div class="lyric-area">
+
+        <div class="lyric" id="lyric">
+        </div>
+
+    </div>
+
+    <!-- SUBTITLE -->
+    <p class="subtitle">
+        MUSIC EXPERIENCE
+    </p>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+
+        <div
+            class="progress-bar"
+            id="progressBar">
+        </div>
+
+    </div>
+
+    <!-- TIME -->
+    <p class="time" id="time">
+        00:00
+    </p>
+
+    <!-- PAUSE BUTTON -->
+    <button
+        class="pause-btn"
+        id="pauseBtn"
+        onclick="toggleMusic()"
+        style="display:none">
+
+        PAUSE MUSIC
+
+    </button>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" preload="auto" src="song.mpeg"></audio>
+
+<script>
+
+// =====================================
+// ELEMENT WEBSITE
+// =====================================
+
+const music = document.getElementById("music");
+const lyric = document.getElementById("lyric");
+const startScreen = document.getElementById("startScreen");
+const progressBar = document.getElementById("progressBar");
+const timeDisplay = document.getElementById("time");
+const pauseBtn = document.getElementById("pauseBtn");
+
+let currentIndex = -1;
+let started = false;
+let lyricTimer = null;
+
+
+// =====================================
+// DATA LIRIK DAN TIMESTAMP
+// =====================================
+
+// Timestamp adalah perkiraan awal.
+// Sesuaikan dengan file MP3 yang digunakan.
+
+const lyrics = [
+
+    [2.36, "Mmm, they're rottin' my brain, love"],
+    [5.71, "These hoes are the same"],
+    [11.17, "I admit it, another ho got me finished"],
+    [14.23, "Broke my heart, oh, no, you didn't"],
+    [17.59, "Fuck sippin', I'ma down a whole bottle"],
+    [20.51, "Hard liquor, hard truth, can't swallow"],
+    [23.04, "Need a bartender, put me out my sorrow"],
+    [26.42, "Wake up the next day in the Monte Carlo"],
+    [29.01, "With a new woman, tell me she from Colorado"],
+    [32.06, "And she love women, she'll be gone by tomorrow"],
+    [35.17, "Who am I kiddin'?"],
+    [36.50, "All this jealousy and agony that I sit in"],
+    [39.55, "I'm a jealous boy, really feel like John Lennon"],
+    [42.31, "I just want real love, guess it's been a minute"],
+    [45.17, "Pissed off from the way that I don't fit in"],
+    [47.50, "I don't fit in"],
+    [49.32, "Tell me what's the secret to love, I don't get it"],
+    [52.29, "Feel like I be runnin' a race, I'm not winnin'"],
+    [55.33, "Ran into the devil today and she grinnin'"],
+
+    [64.72, "Hey, these girls are insane"],
+    [67.00, "Uh, all girls are the same"],
+    [70.97, "They're rottin' my brain, love"],
+    [77.00, "Think I need a change"],
+    [79.00, "Before I go insane, love"],
+    [82.70, "All girls are the same"],
+    [85.00, "They're rottin' my brain, love"],
+    [88.61, "Think I need a change"],
+    [91.00, "Before I go insane, love"],
+
+    [94.22, "Ten minutes, she told me it would take ten minutes"],
+    [97.42, "To break my heart, oh no, she didn't"],
+    [100.40, "Fuck livin', I'ma drown in my sorrow"],
+    [103.49, "Fuck givin', I'ma take not borrow"],
+    [106.16, "And I'm still sinnin', I'm still losin' my mind"],
+    [109.16, "I know I been trippin', I'm still wastin' my time"],
+    [111.94, "All the time given, am I dyin'? Am I livin'?"],
+    [115.11, "It's fuck feelings, my sorrow go up to the ceilin'"],
+
+    [128.07, "Ah, now I am insane"],
+    [131.00, "Demons in my brain, love"],
+    [136.01, "Peace I can't attain"],
+    [139.00, "'Cause all these girls the same, love"],
+    [141.92, "Now I am insane"],
+    [144.00, "Demons in my brain, love"],
+    [147.94, "Peace I can't attain"],
+    [151.00, "'Cause all these girls the same, love"]
+
+];
+
+
+// =====================================
+// MEMULAI MUSIK
+// =====================================
+
+async function startMusic() {
+
+    if (started) return;
+
+    try {
+
+        await music.play();
+
+        started = true;
+
+        startScreen.style.display = "none";
+
+        pauseBtn.style.display = "inline-block";
+
+        pauseBtn.textContent = "PAUSE MUSIC";
+
+        updateLyrics();
+
+    } catch (error) {
+
+        alert(
+            "Musik tidak dapat diputar. Pastikan file song.mp3 tersedia."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+
+// =====================================
+// MENAMPILKAN LIRIK
+// =====================================
+
+function updateLyrics() {
+
+    if (!started) return;
+
+    const currentTime = music.currentTime;
+
+    let index = -1;
+
+    for (let i = 0; i < lyrics.length; i++) {
+
+        if (currentTime >= lyrics[i][0]) {
+
+            index = i;
+
+        } else {
+
+            break;
+
+        }
+
+    }
+
+    if (index !== currentIndex) {
+
+        currentIndex = index;
+
+        lyric.classList.remove("show");
+
+        clearTimeout(lyricTimer);
+
+        lyricTimer = setTimeout(() => {
+
+            if (currentIndex >= 0) {
+
+                lyric.textContent = lyrics[currentIndex][1];
+
+                lyric.classList.add("show");
+
+            } else {
+
+                lyric.textContent = "";
+
+            }
+
+        }, 350);
+
+    }
+
+    updateProgress();
+
+}
+
+
+// =====================================
+// PROGRESS BAR DAN WAKTU
+// =====================================
+
+function updateProgress() {
+
+    const currentTime = music.currentTime;
+
+    const duration = music.duration;
+
+    if (duration && isFinite(duration)) {
+
+        const percentage =
+            (currentTime / duration) * 100;
+
+        progressBar.style.width = percentage + "%";
+
+    }
+
+    const minutes = Math.floor(currentTime / 60);
+
+    const seconds = Math.floor(currentTime % 60);
+
+    timeDisplay.textContent =
+
+        String(minutes).padStart(2, "0") +
+
+        ":" +
+
+        String(seconds).padStart(2, "0");
+
+}
+
+
+// =====================================
+// PLAY DAN PAUSE
+// =====================================
+
+async function toggleMusic() {
+
+    if (music.paused) {
+
+        try {
+
+            await music.play();
+
+            pauseBtn.textContent = "PAUSE MUSIC";
+
+        } catch (error) {
+
+            console.error("Gagal melanjutkan musik:", error);
+
+        }
+
+    } else {
+
+        music.pause();
+
+        pauseBtn.textContent = "PLAY MUSIC";
+
+    }
+
+}
+
+
+// =====================================
+// UPDATE SAAT MUSIK BERJALAN
+// =====================================
+
+music.addEventListener("timeupdate", updateLyrics);
+
+
+// =====================================
+// SAAT MUSIK SELESAI
+// =====================================
+
+music.addEventListener("ended", () => {
+
+    lyric.classList.remove("show");
+
+    lyric.textContent = "THANK YOU FOR LISTENING";
+
+    progressBar.style.width = "100%";
+
+    pauseBtn.textContent = "PLAY MUSIC";
+
+});
+
+
+// =====================================
+// RESET JIKA MUSIK DIULANG
+// =====================================
+
+music.addEventListener("seeked", updateLyrics);
+
+music.addEventListener("loadedmetadata", updateProgress);
+
+</script>
+
+</body>
+</html>
