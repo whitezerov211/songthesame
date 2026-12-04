@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,12 +21,13 @@
 
 body {
     min-height: 100vh;
+
     background:
         radial-gradient(
             circle at center,
-            #24232d 0%,
-            #101015 45%,
-            #050506 100%
+            #171522 0%,
+            #0b0a12 48%,
+            #030305 100%
         );
 
     color: white;
@@ -38,24 +40,18 @@ body {
 }
 
 /* =========================
-   BACKGROUND ANIMATION
+   BACKGROUND STARS
 ========================= */
 
 .stars {
     position: fixed;
     inset: 0;
-
     pointer-events: none;
+    z-index: 0;
 
     background-image:
-        radial-gradient(
-            white 1px,
-            transparent 1px
-        ),
-        radial-gradient(
-            #aaa 1px,
-            transparent 1px
-        );
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#aaa 1px, transparent 1px);
 
     background-size:
         100px 100px,
@@ -65,9 +61,9 @@ body {
         0 0,
         50px 50px;
 
-    opacity: .15;
+    opacity: .2;
 
-    animation: starsMove 25s linear infinite;
+    animation: starsMove 35s linear infinite;
 }
 
 @keyframes starsMove {
@@ -77,6 +73,344 @@ body {
 
     to {
         transform: translateY(-150px);
+    }
+}
+
+/* =========================
+   SHOOTING STARS
+========================= */
+
+.shooting-stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.shooting-stars span {
+    position: absolute;
+    top: -120px;
+
+    width: 2px;
+    height: 110px;
+
+    opacity: 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(255,255,255,.9),
+        #e2c28a
+    );
+
+    border-radius: 50%;
+    transform: rotate(45deg);
+
+    filter: drop-shadow(0 0 6px #e2c28a);
+}
+
+body.playing .shooting-stars span {
+    animation: shootingStar 4s linear infinite;
+}
+
+body.paused .shooting-stars span {
+    animation-play-state: paused;
+}
+
+.shooting-stars span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.shooting-stars span:nth-child(2) {
+    left: 28%;
+    animation-delay: 1.8s;
+}
+
+.shooting-stars span:nth-child(3) {
+    left: 48%;
+    animation-delay: .8s;
+}
+
+.shooting-stars span:nth-child(4) {
+    left: 67%;
+    animation-delay: 2.5s;
+}
+
+.shooting-stars span:nth-child(5) {
+    left: 85%;
+    animation-delay: 1.2s;
+}
+
+.shooting-stars span:nth-child(6) {
+    left: 95%;
+    animation-delay: 3s;
+}
+
+@keyframes shootingStar {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(45deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    65% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-350px, 350px) rotate(45deg);
+    }
+}
+
+/* =========================
+   BLACK HOLE BACKGROUND
+========================= */
+
+.black-hole {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(75vw, 520px);
+    aspect-ratio: 1 / 1;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 1;
+    pointer-events: none;
+
+    opacity: .75;
+
+    filter: saturate(1.15);
+}
+
+/* BLACK HOLE DARK CENTER */
+
+.black-hole-core {
+    position: absolute;
+
+    width: 34%;
+    height: 34%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #000 48%,
+            #03020a 65%,
+            #10091d 78%,
+            transparent 100%
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,0,0,.9),
+        0 0 55px rgba(114,75,180,.2),
+        0 0 100px rgba(75,48,130,.15);
+
+    z-index: 4;
+}
+
+/* INNER LIGHT RING */
+
+.black-hole-ring {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 72%;
+    height: 30%;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) rotate(-20deg);
+
+    border: 3px solid transparent;
+
+    background:
+        linear-gradient(
+            transparent,
+            transparent
+        ) padding-box,
+
+        conic-gradient(
+            from 0deg,
+            transparent,
+            #9b6bff,
+            #f4d49a,
+            white,
+            #9b6bff,
+            transparent,
+            #e2a4ff,
+            transparent
+        ) border-box;
+
+    box-shadow:
+        0 0 12px rgba(180,130,255,.8),
+        0 0 30px rgba(153,104,255,.4),
+        0 0 55px rgba(226,194,138,.25);
+
+    z-index: 3;
+}
+
+/* OUTER ORBIT */
+
+.black-hole-orbit {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    height: 40%;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) rotate(-20deg);
+
+    border: 1px solid rgba(174,130,255,.5);
+
+    box-shadow:
+        0 0 15px rgba(157,109,255,.3),
+        inset 0 0 15px rgba(157,109,255,.2);
+
+    z-index: 2;
+}
+
+/* GLOWING LIGHT AROUND THE BLACK HOLE */
+
+.black-hole-glow {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 95%;
+    height: 95%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 25%,
+            rgba(102,64,180,.08) 40%,
+            rgba(148,91,255,.12) 48%,
+            transparent 70%
+        );
+
+    filter: blur(15px);
+
+    z-index: 1;
+}
+
+/* SMALL ORBITING LIGHT */
+
+.black-hole-light {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    margin-left: -6px;
+    margin-top: -6px;
+
+    border-radius: 50%;
+
+    background: #fff2ce;
+
+    box-shadow:
+        0 0 10px #fff,
+        0 0 25px #d6b36a,
+        0 0 45px #a879ff;
+
+    z-index: 5;
+}
+
+/* =========================
+   BLACK HOLE ANIMATIONS
+========================= */
+
+body.playing .black-hole-ring {
+    animation: ringRotate 18s linear infinite;
+}
+
+body.playing .black-hole-orbit {
+    animation: orbitRotate 28s linear infinite reverse;
+}
+
+body.playing .black-hole-glow {
+    animation: glowPulse 5s ease-in-out infinite alternate;
+}
+
+body.playing .black-hole-light {
+    animation: lightOrbit 9s linear infinite;
+}
+
+body.paused .black-hole-ring,
+body.paused .black-hole-orbit,
+body.paused .black-hole-glow,
+body.paused .black-hole-light {
+    animation-play-state: paused;
+}
+
+@keyframes ringRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(-20deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(340deg);
+    }
+}
+
+@keyframes orbitRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(-20deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(340deg);
+    }
+}
+
+@keyframes glowPulse {
+    from {
+        opacity: .45;
+        filter: blur(12px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(24px);
+    }
+}
+
+@keyframes lightOrbit {
+    from {
+        transform: rotate(0deg) translateX(190px) rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg) translateX(190px) rotate(-360deg);
     }
 }
 
@@ -105,7 +439,6 @@ body {
 
 .title {
     font-size: clamp(28px, 6vw, 52px);
-
     font-weight: 700;
     letter-spacing: 3px;
 
@@ -125,10 +458,7 @@ body {
     letter-spacing: 6px;
 }
 
-/* INTRO ANIMATION */
-
 @keyframes introAnimation {
-
     0% {
         opacity: 0;
         transform: translateY(30px);
@@ -199,7 +529,7 @@ body {
     font-size: 11px;
     letter-spacing: 5px;
 
-    color: #666;
+    color: #999;
 }
 
 /* =========================
@@ -226,8 +556,7 @@ body {
 
     background: #d6b36a;
 
-    box-shadow:
-        0 0 10px #d6b36a;
+    box-shadow: 0 0 10px #d6b36a;
 
     transition: width .2s linear;
 }
@@ -237,7 +566,7 @@ body {
 ========================= */
 
 .time {
-    color: #777;
+    color: #aaa;
 
     font-size: 11px;
     letter-spacing: 3px;
@@ -359,6 +688,24 @@ body {
         width: 85%;
     }
 
+    .black-hole {
+        width: 95vw;
+    }
+
+    .black-hole-light {
+        animation-duration: 12s;
+    }
+
+    @keyframes lightOrbit {
+        from {
+            transform: rotate(0deg) translateX(125px);
+        }
+
+        to {
+            transform: rotate(360deg) translateX(125px);
+        }
+    }
+
 }
 
 </style>
@@ -366,8 +713,33 @@ body {
 
 <body>
 
-<!-- BACKGROUND -->
+<!-- BACKGROUND STARS -->
 <div class="stars"></div>
+
+<!-- SHOOTING STARS -->
+<div class="shooting-stars">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- BLACK HOLE -->
+<div class="black-hole">
+
+    <div class="black-hole-glow"></div>
+
+    <div class="black-hole-orbit"></div>
+
+    <div class="black-hole-ring"></div>
+
+    <div class="black-hole-core"></div>
+
+    <div class="black-hole-light"></div>
+
+</div>
 
 <!-- START SCREEN -->
 <div class="start-screen" id="startScreen">
@@ -401,8 +773,7 @@ body {
     <!-- LYRICS -->
     <div class="lyric-area">
 
-        <div class="lyric" id="lyric">
-        </div>
+        <div class="lyric" id="lyric"></div>
 
     </div>
 
@@ -442,6 +813,7 @@ body {
 <!-- MUSIC -->
 <audio id="music" preload="auto" src="song.mpeg"></audio>
 
+
 <script>
 
 // =====================================
@@ -464,8 +836,8 @@ let lyricTimer = null;
 // DATA LIRIK DAN TIMESTAMP
 // =====================================
 
-// Timestamp adalah perkiraan awal.
-// Sesuaikan dengan file MP3 yang digunakan.
+// Tempel kembali seluruh array lyrics
+// dari kode asli kamu di bawah ini.
 
 const lyrics = [
 
@@ -534,21 +906,27 @@ async function startMusic() {
 
         started = true;
 
+        // Hilangkan halaman pembuka
         startScreen.style.display = "none";
 
-        pauseBtn.style.display = "inline-block";
+        // Aktifkan seluruh animasi background
+        document.body.classList.add("playing");
+        document.body.classList.remove("paused");
 
+        // Tampilkan tombol pause
+        pauseBtn.style.display = "inline-block";
         pauseBtn.textContent = "PAUSE MUSIC";
 
+        // Mulai lirik
         updateLyrics();
 
     } catch (error) {
 
         alert(
-            "Musik tidak dapat diputar. Pastikan file song.mp3 tersedia."
+            "Musik tidak dapat diputar. Pastikan file song.mpeg tersedia."
         );
 
-        console.error(error);
+        console.error("Music error:", error);
 
     }
 
@@ -619,7 +997,6 @@ function updateLyrics() {
 function updateProgress() {
 
     const currentTime = music.currentTime;
-
     const duration = music.duration;
 
     if (duration && isFinite(duration)) {
@@ -632,7 +1009,6 @@ function updateProgress() {
     }
 
     const minutes = Math.floor(currentTime / 60);
-
     const seconds = Math.floor(currentTime % 60);
 
     timeDisplay.textContent =
@@ -660,9 +1036,15 @@ async function toggleMusic() {
 
             pauseBtn.textContent = "PAUSE MUSIC";
 
+            // Lanjutkan animasi background
+            document.body.classList.remove("paused");
+
         } catch (error) {
 
-            console.error("Gagal melanjutkan musik:", error);
+            console.error(
+                "Gagal melanjutkan musik:",
+                error
+            );
 
         }
 
@@ -671,6 +1053,9 @@ async function toggleMusic() {
         music.pause();
 
         pauseBtn.textContent = "PLAY MUSIC";
+
+        // Hentikan sementara animasi background
+        document.body.classList.add("paused");
 
     }
 
@@ -690,13 +1075,23 @@ music.addEventListener("timeupdate", updateLyrics);
 
 music.addEventListener("ended", () => {
 
+    clearTimeout(lyricTimer);
+
     lyric.classList.remove("show");
 
     lyric.textContent = "THANK YOU FOR LISTENING";
 
+    lyric.classList.add("show");
+
     progressBar.style.width = "100%";
 
     pauseBtn.textContent = "PLAY MUSIC";
+
+    // Matikan animasi background
+    document.body.classList.remove("playing");
+    document.body.classList.remove("paused");
+
+    started = false;
 
 });
 
