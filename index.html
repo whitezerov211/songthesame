@@ -186,9 +186,9 @@ body.paused .shooting-stars span {
     z-index: 1;
     pointer-events: none;
 
-    opacity: .75;
+    opacity: .58;
 
-    filter: saturate(1.15);
+    filter: saturate(.65);
 }
 
 /* BLACK HOLE DARK CENTER */
@@ -209,16 +209,16 @@ body.paused .shooting-stars span {
     background:
         radial-gradient(
             circle,
-            #000 48%,
-            #03020a 65%,
-            #10091d 78%,
+            #000000 48%,
+            #030208 68%,
+            #080711 82%,
             transparent 100%
         );
 
     box-shadow:
-        0 0 25px rgba(0,0,0,.9),
-        0 0 55px rgba(114,75,180,.2),
-        0 0 100px rgba(75,48,130,.15);
+        0 0 18px rgba(0,0,0,.75),
+        0 0 38px rgba(70,58,92,.10),
+        0 0 70px rgba(55,45,75,.07);
 
     z-index: 4;
 }
@@ -249,19 +249,19 @@ body.paused .shooting-stars span {
         conic-gradient(
             from 0deg,
             transparent,
-            #9b6bff,
-            #f4d49a,
-            white,
-            #9b6bff,
+            rgba(110,92,145,.20),
+            rgba(145,125,165,.24),
+            rgba(175,160,185,.18),
+            rgba(110,92,145,.20),
             transparent,
-            #e2a4ff,
+            rgba(145,125,165,.14),
             transparent
         ) border-box;
 
     box-shadow:
-        0 0 12px rgba(180,130,255,.8),
-        0 0 30px rgba(153,104,255,.4),
-        0 0 55px rgba(226,194,138,.25);
+        0 0 8px rgba(130,112,155,.18),
+        0 0 18px rgba(115,95,145,.12),
+        0 0 32px rgba(130,115,150,.08);
 
     z-index: 3;
 }
@@ -281,11 +281,11 @@ body.paused .shooting-stars span {
 
     transform: translate(-50%, -50%) rotate(-20deg);
 
-    border: 1px solid rgba(174,130,255,.5);
+    border: 1px solid rgba(125,112,145,.16);
 
     box-shadow:
-        0 0 15px rgba(157,109,255,.3),
-        inset 0 0 15px rgba(157,109,255,.2);
+        0 0 10px rgba(115,100,140,.10),
+        inset 0 0 12px rgba(115,100,140,.07);
 
     z-index: 2;
 }
@@ -294,29 +294,17 @@ body.paused .shooting-stars span {
 
 .black-hole-glow {
     position: absolute;
-
-    top: 50%;
-    left: 50%;
-
-    width: 95%;
-    height: 95%;
-
-    transform: translate(-50%, -50%);
-
+    inset: 0;
     border-radius: 50%;
 
-    background:
-        radial-gradient(
-            ellipse at center,
-            transparent 25%,
-            rgba(102,64,180,.08) 40%,
-            rgba(148,91,255,.12) 48%,
-            transparent 70%
-        );
+    background: radial-gradient(
+        circle,
+        rgba(55, 48, 72, 0.07) 0%,
+        rgba(35, 30, 48, 0.045) 45%,
+        transparent 75%
+    );
 
-    filter: blur(15px);
-
-    z-index: 1;
+    filter: blur(35px);
 }
 
 /* SMALL ORBITING LIGHT */
@@ -335,12 +323,12 @@ body.paused .shooting-stars span {
 
     border-radius: 50%;
 
-    background: #fff2ce;
+    background: rgba(160, 150, 175, .48);
 
     box-shadow:
-        0 0 10px #fff,
-        0 0 25px #d6b36a,
-        0 0 45px #a879ff;
+        0 0 6px rgba(175,165,190,.22),
+        0 0 14px rgba(135,120,160,.16),
+        0 0 24px rgba(110,95,140,.10);
 
     z-index: 5;
 }
@@ -394,13 +382,13 @@ body.paused .black-hole-light {
 
 @keyframes glowPulse {
     from {
-        opacity: .45;
-        filter: blur(12px);
+        opacity: .35;
+        filter: blur(20px);
     }
 
     to {
-        opacity: 1;
-        filter: blur(24px);
+        opacity: .60;
+        filter: blur(28px);
     }
 }
 
@@ -560,10 +548,6 @@ body.paused .black-hole-light {
 
     transition: width .2s linear;
 }
-
-/* =========================
-   TIME DISPLAY
-========================= */
 
 .time {
     color: #aaa;
@@ -832,13 +816,6 @@ let started = false;
 let lyricTimer = null;
 
 
-// =====================================
-// DATA LIRIK DAN TIMESTAMP
-// =====================================
-
-// Tempel kembali seluruh array lyrics
-// dari kode asli kamu di bawah ini.
-
 const lyrics = [
 
     [2.36, "Mmm, they're rottin' my brain, love"],
@@ -891,10 +868,6 @@ const lyrics = [
 
 ];
 
-
-// =====================================
-// MEMULAI MUSIK
-// =====================================
 
 async function startMusic() {
 
