@@ -624,26 +624,113 @@ body.paused .black-hole-light {
    PAUSE BUTTON
 ========================= */
 
+
+/* =========================
+   MUSIC CONTROL BUTTONS
+========================= */
+
+.music-controls {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+}
+
+/* PLAY / PAUSE ICON */
+
 .pause-btn {
-    margin-top: 20px;
+    width: 54px;
+    height: 54px;
 
-    padding: 10px 25px;
+    display: none;
+    align-items: center;
+    justify-content: center;
 
-    border: 1px solid #555;
-    border-radius: 30px;
+    border: 1px solid rgba(214,179,106,.65);
+    border-radius: 50%;
 
-    background: transparent;
-
-    color: #aaa;
+    background: rgba(12,11,17,.65);
+    color: #e2c28a;
 
     cursor: pointer;
+    transition: .35s;
+    backdrop-filter: blur(8px);
+}
 
-    transition: .3s;
+.pause-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pause-btn .icon-play {
+    display: none;
+}
+
+.pause-btn.is-paused .icon-pause {
+    display: none;
+}
+
+.pause-btn.is-paused .icon-play {
+    display: block;
 }
 
 .pause-btn:hover {
-    border-color: #d6b36a;
-    color: #d6b36a;
+    border-color: #e2c28a;
+    color: #fff0ce;
+
+    box-shadow:
+        0 0 15px rgba(214,179,106,.25),
+        0 0 30px rgba(214,179,106,.12);
+
+    transform: scale(1.08);
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 20px;
+
+    border: 1px solid rgba(150,150,150,.25);
+    border-radius: 30px;
+
+    background: rgba(12,11,17,.45);
+    color: #aaa;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .35s;
+    backdrop-filter: blur(8px);
+}
+
+.back-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.back-btn:hover {
+    color: #e2c28a;
+    border-color: rgba(214,179,106,.6);
+    background: rgba(214,179,106,.06);
 }
 
 /* =========================
@@ -651,6 +738,21 @@ body.paused .black-hole-light {
 ========================= */
 
 @media(max-width: 480px) {
+
+    .music-controls {
+        margin-top: 18px;
+        gap: 12px;
+    }
+
+    .pause-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .back-btn {
+        padding: 9px 18px;
+        font-size: 9px;
+    }
 
     .container {
         padding: 18px;
@@ -744,13 +846,13 @@ body.paused .black-hole-light {
     <!-- INTRO TITLE -->
     <div class="intro" id="intro">
 
-        <h1 class="title">
-            ALL GIRLS ARE THE SAME
-        </h1>
+       <h1 class="title">
+         ALL GIRLS ARE THE SAME
+    </h1>
 
         <p class="artist">
-            JUICE WRLD
-        </p>
+        JUICE WRLD
+    </p>
 
     </div>
 
@@ -782,13 +884,41 @@ body.paused .black-hole-light {
     </p>
 
     <!-- PAUSE BUTTON -->
+
+<div class="music-controls">
+
+    <!-- PLAY / PAUSE ICON -->
     <button
         class="pause-btn"
         id="pauseBtn"
         onclick="toggleMusic()"
-        style="display:none">
+        aria-label="Pause music"
+        title="Play / Pause">
 
-        PAUSE MUSIC
+        <!-- PAUSE ICON -->
+        <svg class="icon-pause" viewBox="0 0 24 24">
+            <path d="M8 5v14"></path>
+            <path d="M16 5v14"></path>
+        </svg>
+
+        <!-- PLAY ICON -->
+        <svg class="icon-play" viewBox="0 0 24 24">
+            <path d="m8 5 12 7-12 7z"></path>
+        </svg>
+
+    </button>
+
+    <!-- BACK BUTTON -->
+    <button
+        class="back-btn"
+        id="backBtn"
+        onclick="backToStart()">
+
+        <svg viewBox="0 0 24 24">
+            <path d="m15 18-6-6 6-6"></path>
+        </svg>
+
+        KEMBALI
 
     </button>
 
@@ -810,6 +940,7 @@ const startScreen = document.getElementById("startScreen");
 const progressBar = document.getElementById("progressBar");
 const timeDisplay = document.getElementById("time");
 const pauseBtn = document.getElementById("pauseBtn");
+const backBtn = document.getElementById("backBtn");
 
 let currentIndex = -1;
 let started = false;
@@ -869,6 +1000,7 @@ const lyrics = [
 ];
 
 
+
 async function startMusic() {
 
     if (started) return;
@@ -887,8 +1019,10 @@ async function startMusic() {
         document.body.classList.remove("paused");
 
         // Tampilkan tombol pause
-        pauseBtn.style.display = "inline-block";
-        pauseBtn.textContent = "PAUSE MUSIC";
+        pauseBtn.style.display = "flex";
+        pauseBtn.classList.remove("is-paused");
+
+        backBtn.style.display = "inline-flex";
 
         // Mulai lirik
         updateLyrics();
@@ -999,6 +1133,7 @@ function updateProgress() {
 // PLAY DAN PAUSE
 // =====================================
 
+
 async function toggleMusic() {
 
     if (music.paused) {
@@ -1007,17 +1142,14 @@ async function toggleMusic() {
 
             await music.play();
 
-            pauseBtn.textContent = "PAUSE MUSIC";
+            pauseBtn.classList.remove("is-paused");
 
-            // Lanjutkan animasi background
             document.body.classList.remove("paused");
+            document.body.classList.add("playing");
 
         } catch (error) {
 
-            console.error(
-                "Gagal melanjutkan musik:",
-                error
-            );
+            console.error("Gagal melanjutkan musik:", error);
 
         }
 
@@ -1025,12 +1157,45 @@ async function toggleMusic() {
 
         music.pause();
 
-        pauseBtn.textContent = "PLAY MUSIC";
+        pauseBtn.classList.add("is-paused");
 
-        // Hentikan sementara animasi background
         document.body.classList.add("paused");
 
     }
+
+}
+
+
+
+// =====================================
+// KEMBALI KE HALAMAN PEMBUKA
+// =====================================
+
+function backToStart() {
+
+    music.pause();
+    music.currentTime = 0;
+
+    started = false;
+    currentIndex = -1;
+
+    clearTimeout(lyricTimer);
+
+    lyric.textContent = "";
+    lyric.classList.remove("show");
+
+    progressBar.style.width = "0%";
+    timeDisplay.textContent = "00:00";
+
+    pauseBtn.style.display = "none";
+    backBtn.style.display = "none";
+
+    pauseBtn.classList.remove("is-paused");
+
+    document.body.classList.remove("playing");
+    document.body.classList.remove("paused");
+
+    startScreen.style.display = "flex";
 
 }
 
